@@ -81,10 +81,26 @@ describe('security engine', () => {
     h.fake.addMember(h.guild.id, granter.id, { roles: [granterRole.id] });
     await sleep(100);
     h.fake.actAs(granter.id).addRoleToMember(h.guild.id, h.member.id, powerful.id);
-    await h.fake.waitFor(() => !h.fake.guild(h.guild.id).members.get(h.member.id)!.roles.includes(powerful.id));
-    const rows = await incidents('permission_escalation');
-    expect(rows.length).toBeGreaterThan(0);
-  });
+    await h.fake.waitFor(
+      () => !h.fake.guild(h.guild.id).members.get(h.member.id)!.roles.includes(powerful.id),
+      5000,
+    );
+
+    await h.fake.waitFor(async () => {
+      const rows = await incidents('permission_escalation');
+
+      return rows.some(
+        (row) =>
+          row.guildId === h.guild.id &&
+          row.actorId === granter.id &&
+          (row.actions as Array<{ action: string; target?: string; ok: boolean }>).some(
+            (action) =>
+              action.action === 'revert_role_grant' &&
+              action.target === `${h.member.id}:${powerful.id}` &&
+              action.ok === true,
+          ),
+      );
+    }, 5000);  });
 
   it('locks down and restores exactly, reporting channels changed meanwhile', async () => {
     const g = h.fake.guild(h.guild.id);
