@@ -1,0 +1,16 @@
+[Unit]
+Description=Forge Sentinel database backup (pg_dump for Restic)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+Environment=COMPOSE_DIR=/srv/compose/forgesentinel
+Environment=BACKUP_DIR=/DATA/AppData/ForgeSentinel/backups
+Environment=APPDATA_DIR=/srv/appdata/forgesentinel
+Environment=KEEP=14
+# Optional: let the script run Restic itself (otherwise your existing Restic job picks up the dumps).
+# EnvironmentFile=/etc/forgesentinel/restic.env
+ExecStart=/srv/compose/forgesentinel/backup.sh
+Nice=10
+IOSchedulingClass=idle

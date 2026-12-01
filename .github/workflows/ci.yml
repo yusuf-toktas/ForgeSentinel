@@ -1,0 +1,150 @@
+# Continuous integration. Read-only: no secrets, no deployment, nothing is published.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, types, translations, tests, build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Fonts for card rendering (same as the Docker image)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run i18n:check
+      - name: Unit and integration tests (PGlite + simulated Discord)
+        run: npm test
+      - name: Shell scripts
+        run: shellcheck deploy/*.sh
+      - run: npm run build
+
+  postgres:
+    name: Server tests on PostgreSQL 18
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: forge
+          POSTGRES_PASSWORD: forge
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U forge"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Each test harness creates (and drops) its own database on this server.
+      TEST_DATABASE_URL: postgres://forge:forge@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+      - run: npm ci
+      - run: npx vitest run --project server
+
+  e2e:
+    name: End-to-end and accessibility (Playwright + axe)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @forge/web
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Report on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  supply-chain:
+    name: Dependency audit and SBOM
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Audit production dependencies (high and critical fail the build)
+        run: npm run audit:deps
+      - name: Software bill of materials (CycloneDX)
+        run: npm run sbom
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          retention-days: 30
+
+  docker:
+    name: Docker image build and smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          load: true
+          tags: forgesentinel:ci
+      - name: Start the image the way compose runs it (read-only, no capabilities, non-root)
+        run: |
+          docker network create smoke
+          docker run -d --name db --network smoke -e POSTGRES_USER=forge -e POSTGRES_PASSWORD=forge -e POSTGRES_DB=forgesentinel postgres:18-alpine
+          until docker exec db pg_isready -U forge -d forgesentinel; do sleep 2; done
+          docker run -d --name app --network smoke --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges:true -p 127.0.0.1:3000:3000 \
+            -e NODE_ENV=development -e PUBLIC_URL=http://localhost:3000 -e SCAM_FEED_URLS= \
+            -e SESSION_SECRET="$(openssl rand -hex 32)" \
+            -e DATABASE_URL=postgres://forge:forge@db:5432/forgesentinel forgesentinel:ci
+          for _ in $(seq 1 30); do curl -sf http://127.0.0.1:3000/healthz && break; sleep 2; done
+          curl -sf http://127.0.0.1:3000/readyz
+          curl -sf -H 'accept: text/html' http://127.0.0.1:3000/ | grep -q '<div id="root">'
+      - name: Card text renders with the image's fonts
+        run: |
+          docker exec app node -e "
+          const { Resvg } = require('@resvg/resvg-js');
+          const svg = '<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"60\"><text x=\"10\" y=\"42\" font-family=\"DejaVu Sans\" font-size=\"32\">Hoş geldin</text></svg>';
+          const img = new Resvg(svg, { font: { loadSystemFonts: true, fontDirs: ['/usr/share/fonts'] } }).render();
+          let n = 0; for (let i = 3; i < img.pixels.length; i += 4) if (img.pixels[i] > 0) n++;
+          if (n < 500) { console.error('No text rendered'); process.exit(1); }
+          console.log('text pixels', n);"
+      - name: Logs on failure
+        if: failure()
+        run: docker logs app || true

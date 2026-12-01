@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/barlow-semi-condensed/500.css';
+@import '@fontsource/barlow-semi-condensed/600.css';
+@import '@fontsource/barlow-semi-condensed/700.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Forge Sentinel tokens (text tokens meet WCAG AA 4.5:1 on every surface). Gold = brand and primary actions; olive = healthy / protected;
+ * red = danger; orange = warning; steel blue = information. Never colour alone: every state
+ * also carries an icon or a word.
+ */
+:root {
+  --canvas: #f2f3ee;
+  --surface: #ffffff;
+  --raised: #f7f8f4;
+  --sunken: #e8eae2;
+  --line: #d9dcd0;
+  --line-strong: #c1c6b5;
+  --text: #1c2018;
+  --muted: #586050;
+  --faint: #636a5a;
+  --gold: #d4a853;
+  --gold-ink: #7a5a17;
+  --gold-soft: rgb(212 168 83 / 0.18);
+  --on-gold: #1c2018;
+  --olive: #8fb573;
+  --olive-ink: #4c6a33;
+  --olive-soft: rgb(143 181 115 / 0.2);
+  --danger: #b3352e;
+  --danger-soft: rgb(179 53 46 / 0.1);
+  --warn: #9c4c0f;
+  --warn-soft: rgb(156 76 15 / 0.12);
+  --info: #33618e;
+  --info-soft: rgb(51 97 142 / 0.1);
+  --focus: #7a5a17;
+  --shadow: 0 1px 2px rgb(28 32 24 / 0.06), 0 6px 24px -12px rgb(28 32 24 / 0.18);
+  /* Chart series, validated (dataviz validator) against the light surface. */
+  --series-1: #a57e2a;
+  --series-2: #2f6fb8;
+  --series-3: #c2477d;
+}
+
+.dark {
+  --canvas: #181b16;
+  --surface: #1f231c;
+  --raised: #262b22;
+  --sunken: #12150f;
+  --line: #333a2b;
+  --line-strong: #454f39;
+  --text: #ecede6;
+  --muted: #a5ad97;
+  --faint: #8e9682;
+  --gold: #d4a853;
+  --gold-ink: #e3c07a;
+  --gold-soft: rgb(212 168 83 / 0.14);
+  --on-gold: #181b16;
+  --olive: #8fb573;
+  --olive-ink: #aacb91;
+  --olive-soft: rgb(143 181 115 / 0.14);
+  --danger: #f27b73;
+  --danger-soft: rgb(242 123 115 / 0.13);
+  --warn: #ef9a55;
+  --warn-soft: rgb(239 154 85 / 0.13);
+  --info: #86b0da;
+  --info-soft: rgb(134 176 218 / 0.13);
+  --focus: #e3c07a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  /* Chart series, validated against the dark surface (gold one step deeper than UI gold). */
+  --series-1: #bf953f;
+  --series-2: #5d9deb;
+  --series-3: #df6e9c;
+}
+
+@theme inline {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Semi Condensed', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-on-gold: var(--on-gold);
+  --color-olive: var(--olive);
+  --color-olive-ink: var(--olive-ink);
+  --color-olive-soft: var(--olive-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --radius-panel: 14px;
+  --radius-control: 8px;
+  --shadow-panel: var(--shadow);
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--canvas);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.005em;
+    line-height: 1.15;
+  }
+  ::selection {
+    background: var(--gold-soft);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Grids without explicit columns get one shrinkable column instead of an auto column that
+     grows to its widest child (the cause of sideways scrolling on phones). grid-cols-* wins. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The watch line: lit segments sweep only while the threat level is raised. */
+@keyframes watch-sweep {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.watch-raised {
+  background-image: linear-gradient(90deg, transparent 0%, rgb(255 255 255 / 0.35) 50%, transparent 100%);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: watch-sweep 2.4s linear infinite;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.toast-in {
+  animation: toast-in 160ms ease-out;
+}

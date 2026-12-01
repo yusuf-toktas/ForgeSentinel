@@ -1,0 +1,111 @@
+# Forge Sentinel production stack: the app (bot + API + dashboard) and PostgreSQL.
+# Place this file and .env in /srv/compose/forgesentinel (see docs/self-hosting.md).
+# Nothing is published to the network except the app on 127.0.0.1 for Cloudflare Tunnel.
+name: forgesentinel
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    # The alpine image's postgres user is uid/gid 70; running as it lets every capability be dropped.
+    # Prepare the data directory once: install -d -o 70 -g 70 -m 700 /srv/databases/forgesentinel
+    user: "70:70"
+    environment:
+      POSTGRES_DB: forgesentinel
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --data-checksums"
+    # Small-server tuning (Forge Sentinel needs few connections and little memory).
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=384MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - max_connections=40
+      - -c
+      - max_wal_size=512MB
+      - -c
+      - wal_compression=on
+      - -c
+      - log_min_duration_statement=2000
+    volumes:
+      - /srv/databases/forgesentinel:/var/lib/postgresql
+    networks: [internal]
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    shm_size: 128m
+    mem_limit: 512m
+    pids_limit: 200
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U forge -d forgesentinel"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+  app:
+    image: ${FORGE_IMAGE:-forgesentinel:local}
+    # Built on the server from the source checkout (no registry needed): docker compose build
+    build:
+      context: ${FORGE_SOURCE:-./src}
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://forge:${POSTGRES_PASSWORD}@db:5432/forgesentinel
+      DATA_DIR: /data
+      BACKUP_STATUS_FILE: /backups/backup-status.json
+      # Only cloudflared on this host can reach the published port (127.0.0.1), so one proxy hop is trusted.
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+    user: "10001:10001"
+    volumes:
+      # Uploads, case evidence and ticket transcripts.
+      - /srv/appdata/forgesentinel:/data
+      # Read-only view of the host backup script's status (shown on the System health page).
+      - /DATA/AppData/ForgeSentinel/backups:/backups:ro
+    ports:
+      - "127.0.0.1:${FORGE_PORT:-3100}:3000"
+    networks: [internal, edge]
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 1.5
+    pids_limit: 256
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
+
+networks:
+  # The database is reachable only from the app.
+  internal:
+    internal: true
+  # Outbound access for the app (Discord, GitHub, phishing feeds).
+  edge: {}

@@ -1,0 +1,18 @@
+{
+  "name": "@forge/fake-discord",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "In-memory Discord REST + Gateway + OAuth2 simulator used by tests and the local sandbox. Never used in production.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2",
+    "discord-api-types": "^0.38.62"
+  }
+}
