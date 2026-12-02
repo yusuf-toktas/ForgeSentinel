@@ -8,6 +8,18 @@
 
 [English](README.md) · [Kurulum rehberi](docs/tr/kurulum.md) · [Moderatör rehberi](docs/tr/moderator-rehberi.md) · [Mimari](ARCHITECTURE.md) · [Güvenlik](SECURITY.md) · [Gizlilik](PRIVACY.md)
 
+<p align="center">
+  <b>Resmî Topluluğumuza Katılın</b>
+  <br>
+  <i>Built by Survivors, for Survivors.</i>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/64E36QMmmN">
+    <img src="https://img.shields.io/badge/Discord-Survivor%20Forge-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Survivor Forge Discord topluluğuna katılın">
+  </a>
+</p>
+
 Forge Sentinel **tek bir Node.js süreci** (bot, API, zamanlayıcı ve panel) ve **PostgreSQL** ile çalışır. Redis yok, ücretli servis yok, telemetri yok, premium üyelik yok. [Apache 2.0](LICENSE) lisanslıdır.
 
 > **Durum: 1.0.0 sürüm adayı.** Aşağıdaki her şey uygulanmış ve **simüle edilmiş bir Discord** (`@forge/fake-discord`) ile gerçek PostgreSQL 18'e karşı otomatik testlerle doğrulanmıştır. Bot kimlik bilgileri gerektiği için **henüz gerçek Discord API'si ile çalıştırılmamıştır.** İlk canlı çalıştırma için kontrol listesi: [docs/MANUAL_ACCEPTANCE.md](docs/MANUAL_ACCEPTANCE.md).
