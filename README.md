@@ -8,6 +8,18 @@
 
 [Türkçe](README.tr.md) · [Self-hosting](docs/self-hosting.md) · [Discord setup](docs/discord-setup.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md)
 
+<p align="center">
+  <b>Join Our Official Community</b>
+  <br>
+  <i>Built by Survivors, for Survivors.</i>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/64E36QMmmN">
+    <img src="https://img.shields.io/badge/Discord-Survivor%20Forge-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Survivor Forge on Discord">
+  </a>
+</p>
+
 Forge Sentinel runs as **one Node.js process** (bot, API, scheduler and dashboard) plus **PostgreSQL**. No Redis, no paid services, no telemetry, no premium tier. Licensed under [Apache 2.0](LICENSE).
 
 > **Status: 1.0.0 release candidate.** Everything below is implemented and covered by automated tests against a **simulated Discord** (`@forge/fake-discord`) and real PostgreSQL 18. It has **not yet been run against the real Discord API**, because that needs your bot credentials. [docs/MANUAL_ACCEPTANCE.md](docs/MANUAL_ACCEPTANCE.md) is the checklist for that first live run.
