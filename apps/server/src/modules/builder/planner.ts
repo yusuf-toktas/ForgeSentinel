@@ -280,7 +280,9 @@ export function planTemplate(template: ServerTemplate, snap: GuildSnapshot, bind
           title: `Create ${asText ? 'text (announcement after Community)' : ch.type} channel ${displayName}`,
           detail: asText ? 'Announcement channels need the Community feature; it is created as a text channel and converted when you run the builder again after enabling Community.' : undefined,
           risk: 'safe',
-          dependsOn: [...deps, ...(ch.type === 'announcement' && communityWillEnable ? ['community.enable'] : [])],
+          // If Community is being enabled in this run, this is intentionally a text channel first.
+          // It must exist before community.enable can select it as the updates channel.
+          dependsOn: deps,
           data: { name: displayName, type: asText ? 0 : wantType, parentKey: isRoot ? null : cat.key },
         });
         continue;
