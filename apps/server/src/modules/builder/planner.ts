@@ -212,7 +212,9 @@ export function planTemplate(template: ServerTemplate, snap: GuildSnapshot, bind
   // ── Categories & channels ───────────────────────────────────────────────────────────────
   const communityOn = snap.guild.features.includes('COMMUNITY');
   const communityWillEnable = !communityOn && Boolean(template.guild.community) && snap.bot.isAdmin && options.includeGuildSettings;
-  const communityReady = communityOn || communityWillEnable;
+  // Discord rejects announcement channel type 5 until Community is already enabled.
+  // If this run enables Community, create announcement channels as text first; a later run converts them.
+  const communityReady = communityOn;
   const channelMatch = new Map<string, SnapshotChannel>();
   const usedChannels = new Set<string>();
   const findChannel = (key: string, name: string, type: number, parentId: string | null) => {
