@@ -1,0 +1,1182 @@
+{
+  "schemaVersion": 1,
+  "id": "zovex-community",
+  "name": "ZOVEX Community",
+  "description": "Turkish-first gaming, livestream, technology and software-development community.",
+  "locale": "tr",
+  "guild": {
+    "name": "ZOVEX Community",
+    "description": "Oyun, canlı yayın, teknoloji ve yazılım geliştirme topluluğu.",
+    "verificationLevel": "medium",
+    "explicitContentFilter": "all_members",
+    "defaultNotifications": "only_mentions",
+    "systemChannel": "welcome",
+    "suppressJoinNotifications": true,
+    "community": {
+      "rulesChannel": "rules",
+      "updatesChannel": "announcements"
+    }
+  },
+  "everyonePermissions": [
+    "ViewChannel",
+    "CreateInstantInvite",
+    "ChangeNickname",
+    "SendMessages",
+    "SendMessagesInThreads",
+    "CreatePublicThreads",
+    "EmbedLinks",
+    "AttachFiles",
+    "AddReactions",
+    "UseExternalEmojis",
+    "ReadMessageHistory",
+    "UseApplicationCommands",
+    "Connect",
+    "Speak",
+    "Stream",
+    "UseVAD",
+    "UseEmbeddedActivities",
+    "UseSoundboard",
+    "SendPolls"
+  ],
+  "roles": [
+    {
+      "key": "founder",
+      "name": "Founder",
+      "color": "#D4A853",
+      "hoist": true,
+      "assignment": "owner",
+      "description": "Sunucu sahibi."
+    },
+    {
+      "key": "administrator",
+      "name": "Administrator",
+      "color": "#E74C3C",
+      "hoist": true,
+      "assignment": "staff",
+      "permissions": [
+        "ManageGuild",
+        "ManageRoles",
+        "ManageChannels",
+        "ManageWebhooks",
+        "ViewAuditLog",
+        "KickMembers",
+        "BanMembers",
+        "ModerateMembers",
+        "ManageMessages",
+        "ManageThreads",
+        "ManageNicknames",
+        "MentionEveryone",
+        "MuteMembers",
+        "DeafenMembers",
+        "MoveMembers"
+      ],
+      "description": "Üst düzey yönetim; otomatik atanmaz."
+    },
+    {
+      "key": "moderator",
+      "name": "Moderator",
+      "color": "#3498DB",
+      "hoist": true,
+      "assignment": "staff",
+      "permissions": [
+        "KickMembers",
+        "BanMembers",
+        "ModerateMembers",
+        "ManageMessages",
+        "ManageThreads",
+        "ViewAuditLog",
+        "MuteMembers",
+        "DeafenMembers",
+        "MoveMembers"
+      ],
+      "description": "Topluluk moderasyonu."
+    },
+    {
+      "key": "creator",
+      "name": "Creator",
+      "color": "#9B59B6",
+      "hoist": true,
+      "assignment": "staff",
+      "description": "Yayıncılar ve içerik üreticileri."
+    },
+    {
+      "key": "developer",
+      "name": "Developer",
+      "color": "#2ECC71",
+      "hoist": true,
+      "assignment": "staff",
+      "description": "Yazılım ve proje geliştirme."
+    },
+    {
+      "key": "member",
+      "name": "Community Member",
+      "color": "#95A5A6",
+      "assignment": "verification",
+      "description": "Doğrulamayı tamamlayan üyeler."
+    },
+    {
+      "key": "gaming",
+      "name": "Gaming",
+      "color": "#5865F2",
+      "assignment": "self",
+      "description": "Oyun rolü."
+    },
+    {
+      "key": "technology",
+      "name": "Technology",
+      "color": "#1ABC9C",
+      "assignment": "self",
+      "description": "Teknoloji rolü."
+    },
+    {
+      "key": "development",
+      "name": "Development",
+      "color": "#27AE60",
+      "assignment": "self",
+      "description": "Yazılım geliştirme rolü."
+    },
+    {
+      "key": "live-notifications",
+      "name": "Live Notifications",
+      "color": "#E74C3C",
+      "assignment": "self",
+      "description": "Canlı yayın bildirimleri."
+    },
+    {
+      "key": "unverified",
+      "name": "Unverified",
+      "color": "#607D8B",
+      "assignment": "system",
+      "description": "Doğrulama bekleyen üyeler."
+    },
+    {
+      "key": "quarantine",
+      "name": "Quarantine",
+      "color": "#2C2F33",
+      "assignment": "system",
+      "description": "Güvenlik nedeniyle izole edilen üyeler."
+    },
+    {
+      "key": "bot",
+      "name": "Bot",
+      "color": "#5865F2",
+      "assignment": "bots",
+      "description": "Bot hesapları için görünüm rolü."
+    }
+  ],
+  "categories": [
+    {
+      "key": "start-here",
+      "name": "BAŞLANGIÇ",
+      "emoji": "📌",
+      "overwrites": [
+        {
+          "target": "quarantine",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "key": "welcome",
+          "name": "welcome",
+          "emoji": "👋",
+          "type": "text",
+          "topic": "ZOVEX Community'ye hoş geldin.",
+          "readOnly": true,
+          "writers": [
+            "administrator",
+            "moderator"
+          ],
+          "messages": [
+            {
+              "key": "welcome-intro",
+              "pin": true,
+              "payload": {
+                "content": "",
+                "embeds": [
+                  {
+                    "title": "ZOVEX Community'ye hoş geldin!",
+                    "description": "Oyun, canlı yayın, teknoloji ve yazılım geliştirme sohbetlerine katılmadan önce {#rules} kanalındaki kuralları oku. Ardından doğrulamayı tamamla ve ilgi alanı rollerini seç.",
+                    "color": 13937235,
+                    "fields": []
+                  }
+                ],
+                "rows": []
+              }
+            }
+          ]
+        },
+        {
+          "key": "rules",
+          "name": "rules",
+          "emoji": "📜",
+          "type": "text",
+          "topic": "Topluluk kuralları. Katılım kuralların kabul edildiği anlamına gelir.",
+          "readOnly": true,
+          "writers": [
+            "administrator",
+            "moderator"
+          ],
+          "messages": [
+            {
+              "key": "community-rules",
+              "pin": true,
+              "payload": {
+                "content": "",
+                "embeds": [
+                  {
+                    "title": "ZOVEX Community — Topluluk Kuralları",
+                    "description": "Sunucuda bulunmaya devam ederek aşağıdaki kuralları kabul etmiş olursun.",
+                    "color": 13937235,
+                    "fields": [
+                      {
+                        "name": "1 · Saygı",
+                        "value": "Hakaret, taciz, nefret söylemi, ayrımcılık, hedef gösterme ve kişisel saldırı yasaktır."
+                      },
+                      {
+                        "name": "2 · Spam ve flood",
+                        "value": "Tekrarlı mesaj, gereksiz mention, flood, sohbeti sabote etme ve bot komutlarını kötüye kullanma yasaktır."
+                      },
+                      {
+                        "name": "3 · Reklam",
+                        "value": "İzinsiz sunucu, ürün, yayın veya sosyal medya reklamı yapma. Tanıtım için yalnızca izin verilen alanları kullan."
+                      },
+                      {
+                        "name": "4 · Gizlilik",
+                        "value": "Kendinin veya başkasının kişisel bilgilerini, özel mesajlarını ya da izinsiz ekran görüntülerini paylaşma."
+                      },
+                      {
+                        "name": "5 · Siber güvenlik",
+                        "value": "Phishing, zararlı yazılım, hesap/token çalma bağlantısı veya güvenilmeyen dosya paylaşma."
+                      },
+                      {
+                        "name": "6 · Telif ve emek",
+                        "value": "Başkalarının çalışmalarını kendininmiş gibi sunma. Kaynak belirt; lisans ve kullanım koşullarına uy."
+                      },
+                      {
+                        "name": "7 · Doğru kanal",
+                        "value": "Konuyu ilgili kanalda aç. Destek isterken sürüm, sistem bilgisi, hata mesajı ve gerekli logları ekle."
+                      },
+                      {
+                        "name": "8 · Oyun ve hile",
+                        "value": "Tek oyunculu modlama ve geliştirme konuşmaları serbesttir. Çevrim içi oyunlarda başkalarına zarar veren hile, hesap çalma veya anti-cheat atlatmayı teşvik etme."
+                      },
+                      {
+                        "name": "9 · Ses ve yayın",
+                        "value": "İzinsiz kayıt alma, ses kanalını sabote etme veya başkalarının yayınını rahatsız etme."
+                      },
+                      {
+                        "name": "10 · Yetkililer",
+                        "value": "Moderasyon kararlarına saygı göster. İtirazını tartışmayı büyütmeden yetkililere özel olarak ilet."
+                      },
+                      {
+                        "name": "11 · Discord kuralları",
+                        "value": "Discord Hizmet Koşulları ve Topluluk Kuralları her zaman geçerlidir."
+                      },
+                      {
+                        "name": "12 · Yaptırımlar",
+                        "value": "İhlalin ağırlığına göre uyarı, timeout, mesaj silme, kick veya ban uygulanabilir. Ağır ihlallerde aşamalı uyarı zorunlu değildir."
+                      }
+                    ]
+                  }
+                ],
+                "rows": []
+              }
+            }
+          ]
+        },
+        {
+          "key": "announcements",
+          "name": "announcements",
+          "emoji": "📢",
+          "type": "announcement",
+          "topic": "Resmî duyurular, yayın ve proje güncellemeleri.",
+          "readOnly": true,
+          "writers": [
+            "administrator",
+            "moderator",
+            "creator",
+            "developer"
+          ]
+        },
+        {
+          "key": "server-guide",
+          "name": "server-guide",
+          "emoji": "🧭",
+          "type": "text",
+          "topic": "Kanallar ve bot kullanımı rehberi.",
+          "readOnly": true,
+          "writers": [
+            "administrator",
+            "moderator"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "community",
+      "name": "TOPLULUK",
+      "emoji": "💬",
+      "overwrites": [
+        {
+          "target": "quarantine",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "target": "unverified",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "key": "general",
+          "name": "general",
+          "emoji": "💬",
+          "type": "text",
+          "topic": "Genel sohbet."
+        },
+        {
+          "key": "introductions",
+          "name": "introductions",
+          "emoji": "🙋",
+          "type": "text",
+          "topic": "Kendini tanıt."
+        },
+        {
+          "key": "media",
+          "name": "media",
+          "emoji": "🖼️",
+          "type": "text",
+          "topic": "Ekran görüntüsü, video ve görseller.",
+          "slowmode": 5
+        },
+        {
+          "key": "memes",
+          "name": "memes",
+          "emoji": "😂",
+          "type": "text",
+          "topic": "Mizah ve meme."
+        },
+        {
+          "key": "suggestions",
+          "name": "suggestions",
+          "emoji": "💡",
+          "type": "forum",
+          "topic": "Topluluk önerileri.",
+          "forum": {
+            "requireTag": true,
+            "tags": [
+              {
+                "name": "Yeni",
+                "emoji": "🆕"
+              },
+              {
+                "name": "Değerlendiriliyor",
+                "emoji": "🧐"
+              },
+              {
+                "name": "Kabul",
+                "emoji": "✅"
+              },
+              {
+                "name": "Reddedildi",
+                "emoji": "❌",
+                "moderated": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "streaming",
+      "name": "CANLI YAYIN",
+      "emoji": "🔴",
+      "overwrites": [
+        {
+          "target": "quarantine",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "target": "unverified",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "key": "live-chat",
+          "name": "live-chat",
+          "emoji": "🔴",
+          "type": "text",
+          "topic": "Kick yayınları ve canlı sohbet."
+        },
+        {
+          "key": "clips",
+          "name": "clips",
+          "emoji": "🎬",
+          "type": "text",
+          "topic": "Yayın kesitleri ve klipler."
+        },
+        {
+          "key": "stream-voice",
+          "name": "Yayın Sohbeti",
+          "emoji": "🎙️",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "key": "gaming-tech",
+      "name": "OYUN & TEKNOLOJİ",
+      "emoji": "🎮",
+      "overwrites": [
+        {
+          "target": "quarantine",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "target": "unverified",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "key": "gaming-chat",
+          "name": "gaming-chat",
+          "emoji": "🎮",
+          "type": "text",
+          "topic": "Oyunlar, öneriler ve oyun deneyimleri."
+        },
+        {
+          "key": "game-help",
+          "name": "game-help",
+          "emoji": "🆘",
+          "type": "forum",
+          "topic": "Oyun sorunları ve teknik destek.",
+          "forum": {
+            "requireTag": true,
+            "tags": [
+              {
+                "name": "Soru",
+                "emoji": "❓"
+              },
+              {
+                "name": "Teknik Sorun",
+                "emoji": "🛠️"
+              },
+              {
+                "name": "Öneri",
+                "emoji": "💡"
+              },
+              {
+                "name": "Çözüldü",
+                "emoji": "✅",
+                "moderated": true
+              }
+            ]
+          }
+        },
+        {
+          "key": "hardware",
+          "name": "hardware",
+          "emoji": "🖥️",
+          "type": "text",
+          "topic": "PC, donanım, performans ve çevre birimleri."
+        },
+        {
+          "key": "software",
+          "name": "software",
+          "emoji": "💿",
+          "type": "text",
+          "topic": "Uygulamalar, işletim sistemleri ve yazılım."
+        }
+      ]
+    },
+    {
+      "key": "development",
+      "name": "GELİŞTİRME",
+      "emoji": "🛠️",
+      "overwrites": [
+        {
+          "target": "quarantine",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "target": "unverified",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "key": "dev-chat",
+          "name": "dev-chat",
+          "emoji": "⌨️",
+          "type": "text",
+          "topic": "Yazılım, oyun motorları, araçlar ve geliştirme sohbeti."
+        },
+        {
+          "key": "showcase",
+          "name": "showcase",
+          "emoji": "🚀",
+          "type": "forum",
+          "topic": "Projelerini ve çalışmalarını paylaş.",
+          "forum": {
+            "requireTag": true,
+            "tags": [
+              {
+                "name": "Oyun",
+                "emoji": "🎮"
+              },
+              {
+                "name": "Uygulama",
+                "emoji": "💻"
+              },
+              {
+                "name": "Araç",
+                "emoji": "🧰"
+              },
+              {
+                "name": "WIP",
+                "emoji": "🚧"
+              },
+              {
+                "name": "Yayınlandı",
+                "emoji": "✅"
+              }
+            ]
+          }
+        },
+        {
+          "key": "dev-help",
+          "name": "dev-help",
+          "emoji": "🧩",
+          "type": "forum",
+          "topic": "Kodlama ve geliştirme desteği.",
+          "forum": {
+            "requireTag": true,
+            "tags": [
+              {
+                "name": "Godot",
+                "emoji": "🎮"
+              },
+              {
+                "name": "Unreal",
+                "emoji": "🕹️"
+              },
+              {
+                "name": "Web",
+                "emoji": "🌐"
+              },
+              {
+                "name": "Python",
+                "emoji": "🐍"
+              },
+              {
+                "name": "C-C++",
+                "emoji": "⚙️"
+              },
+              {
+                "name": "Diğer",
+                "emoji": "🧩"
+              }
+            ]
+          }
+        },
+        {
+          "key": "github-updates",
+          "name": "github-updates",
+          "emoji": "🐙",
+          "type": "text",
+          "topic": "GitHub sürüm ve geliştirme bildirimleri.",
+          "readOnly": true,
+          "writers": [
+            "administrator",
+            "developer"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "voice",
+      "name": "SES KANALLARI",
+      "emoji": "🔊",
+      "overwrites": [
+        {
+          "target": "quarantine",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "target": "unverified",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        }
+      ],
+      "channels": [
+        {
+          "key": "voice-lounge",
+          "name": "Sohbet",
+          "emoji": "🔊",
+          "type": "voice"
+        },
+        {
+          "key": "voice-gaming",
+          "name": "Oyun Odası",
+          "emoji": "🎮",
+          "type": "voice"
+        },
+        {
+          "key": "voice-afk",
+          "name": "AFK",
+          "emoji": "💤",
+          "type": "voice"
+        }
+      ]
+    },
+    {
+      "key": "staff",
+      "name": "YÖNETİM",
+      "emoji": "🛡️",
+      "private": true,
+      "viewers": [
+        "founder",
+        "administrator",
+        "moderator"
+      ],
+      "channels": [
+        {
+          "key": "staff-chat",
+          "name": "staff-chat",
+          "emoji": "🗨️",
+          "type": "text",
+          "topic": "Yetkili iç iletişimi."
+        },
+        {
+          "key": "moderation-logs",
+          "name": "moderation-logs",
+          "emoji": "📋",
+          "type": "text",
+          "topic": "Moderasyon, güvenlik ve bot kayıtları.",
+          "readOnly": true,
+          "writers": []
+        },
+        {
+          "key": "staff-voice",
+          "name": "Yetkili Odası",
+          "emoji": "🔒",
+          "type": "voice"
+        }
+      ]
+    }
+  ],
+  "automod": [
+    {
+      "key": "spam-filter",
+      "name": "Forge Sentinel · Spam filtresi",
+      "trigger": "spam",
+      "actions": [
+        "block"
+      ]
+    },
+    {
+      "key": "mention-raid",
+      "name": "Forge Sentinel · Mention ve raid koruması",
+      "trigger": "mention_spam",
+      "mentionLimit": 6,
+      "raidProtection": true,
+      "actions": [
+        "block",
+        "alert",
+        "timeout"
+      ],
+      "timeoutSeconds": 600,
+      "alertChannel": "moderation-logs",
+      "exemptRoles": [
+        "founder",
+        "administrator",
+        "moderator"
+      ]
+    },
+    {
+      "key": "slur-filter",
+      "name": "Forge Sentinel · Hakaret ve nefret söylemi",
+      "trigger": "keyword_preset",
+      "presets": [
+        "slurs"
+      ],
+      "actions": [
+        "block",
+        "alert"
+      ],
+      "alertChannel": "moderation-logs",
+      "exemptRoles": [
+        "founder",
+        "administrator",
+        "moderator"
+      ]
+    }
+  ],
+  "onboarding": {
+    "enabled": true,
+    "mode": "default",
+    "defaultChannels": [
+      "welcome",
+      "rules",
+      "announcements",
+      "general",
+      "gaming-chat",
+      "dev-chat",
+      "live-chat"
+    ],
+    "prompts": [
+      {
+        "key": "interests",
+        "title": "Hangi konularla ilgileniyorsun?",
+        "required": true,
+        "options": [
+          {
+            "key": "gaming",
+            "title": "Oyun",
+            "emoji": "🎮",
+            "roles": [
+              "gaming"
+            ],
+            "channels": [
+              "gaming-chat",
+              "game-help"
+            ]
+          },
+          {
+            "key": "technology",
+            "title": "Teknoloji",
+            "emoji": "🖥️",
+            "roles": [
+              "technology"
+            ],
+            "channels": [
+              "hardware",
+              "software"
+            ]
+          },
+          {
+            "key": "development",
+            "title": "Yazılım geliştirme",
+            "emoji": "🛠️",
+            "roles": [
+              "development"
+            ],
+            "channels": [
+              "dev-chat",
+              "dev-help",
+              "showcase"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "notifications",
+        "title": "Canlı yayın bildirimleri almak ister misin?",
+        "options": [
+          {
+            "key": "live",
+            "title": "Evet, yayın bildirimi gönder",
+            "emoji": "🔴",
+            "roles": [
+              "live-notifications"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "welcomeScreen": {
+    "description": "Oyun, canlı yayın, teknoloji ve yazılım geliştirme topluluğu. Kuralları oku, ilgi alanlarını seç ve sohbete katıl.",
+    "channels": [
+      {
+        "channel": "rules",
+        "description": "Topluluk kurallarını oku",
+        "emoji": "📜"
+      },
+      {
+        "channel": "announcements",
+        "description": "Duyuru ve yayın haberleri",
+        "emoji": "📢"
+      },
+      {
+        "channel": "general",
+        "description": "Topluluk sohbeti",
+        "emoji": "💬"
+      },
+      {
+        "channel": "gaming-chat",
+        "description": "Oyun sohbeti",
+        "emoji": "🎮"
+      },
+      {
+        "channel": "dev-chat",
+        "description": "Yazılım ve geliştirme",
+        "emoji": "🛠️"
+      }
+    ]
+  },
+  "rolePanels": [
+    {
+      "key": "interest-roles",
+      "name": "İlgi alanları ve bildirimler",
+      "channel": "welcome",
+      "title": "İlgi alanı rollerini seç",
+      "description": "İlgilendiğin konuları ve canlı yayın bildirimi tercihini seçebilirsin.",
+      "buttons": [
+        {
+          "role": "gaming",
+          "label": "Oyun",
+          "emoji": "🎮"
+        },
+        {
+          "role": "technology",
+          "label": "Teknoloji",
+          "emoji": "🖥️"
+        },
+        {
+          "role": "development",
+          "label": "Yazılım",
+          "emoji": "🛠️"
+        },
+        {
+          "role": "live-notifications",
+          "label": "Canlı yayın bildirimi",
+          "emoji": "🔴",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "ticketPanels": [
+    {
+      "key": "support-ticket",
+      "name": "Destek ve bildirim",
+      "channel": "server-guide",
+      "title": "Destek talebi oluştur",
+      "description": "Teknik destek veya gizli bildirimler için özel talep aç.",
+      "style": "buttons",
+      "categories": [
+        "technical-support",
+        "member-report",
+        "other"
+      ]
+    }
+  ],
+  "modules": {
+    "general": {
+      "locale": "tr",
+      "timezone": "Europe/Istanbul"
+    },
+    "logging": {
+      "modLogChannelId": "$channel:moderation-logs",
+      "securityLogChannelId": "$channel:moderation-logs",
+      "memberLogChannelId": "$channel:moderation-logs",
+      "serverLogChannelId": "$channel:moderation-logs",
+      "roleLogChannelId": "$channel:moderation-logs"
+    },
+    "welcome": {
+      "enabled": true,
+      "channelId": "$channel:general",
+      "rulesChannelId": "$channel:rules",
+      "templates": [
+        {
+          "id": "default",
+          "name": "ZOVEX Community",
+          "message": {
+            "content": "{user}",
+            "embeds": [
+              {
+                "title": "ZOVEX Community'ye hoş geldin!",
+                "description": "Kuralları {server.rules} kanalından okuyup doğrulamayı tamamla.",
+                "color": 13937235,
+                "fields": []
+              }
+            ],
+            "rows": []
+          },
+          "card": {
+            "title": "Hoş geldin, {user.displayName}!",
+            "subtitle": "ZOVEX Community · Oyun, teknoloji ve geliştirme"
+          }
+        }
+      ]
+    },
+    "roles": {
+      "autoRoles": {
+        "humans": [],
+        "bots": [
+          "$role:bot"
+        ],
+        "waitForVerification": true
+      },
+      "groups": [
+        {
+          "id": "interests",
+          "name": "İlgi Alanları",
+          "roleIds": [
+            "$role:gaming",
+            "$role:technology",
+            "$role:development"
+          ]
+        },
+        {
+          "id": "notifications",
+          "name": "Bildirimler",
+          "roleIds": [
+            "$role:live-notifications"
+          ]
+        }
+      ]
+    },
+    "verification": {
+      "enabled": true,
+      "mode": "all",
+      "channelId": "$channel:rules",
+      "unverifiedRoleId": "$role:unverified",
+      "quarantineRoleId": "$role:quarantine",
+      "verifiedRoleIds": [
+        "$role:member"
+      ],
+      "panel": {
+        "content": "",
+        "embeds": [
+          {
+            "title": "Sunucu doğrulaması",
+            "description": "Kuralları okuduğunu ve kabul ettiğini onaylamak için Verify düğmesine bas.",
+            "color": 13937235,
+            "fields": []
+          }
+        ],
+        "rows": []
+      }
+    },
+    "moderation": {
+      "dmOnAction": true,
+      "warnEscalation": [
+        {
+          "warnings": 3,
+          "action": "timeout",
+          "durationMinutes": 60
+        },
+        {
+          "warnings": 5,
+          "action": "timeout",
+          "durationMinutes": 1440
+        }
+      ],
+      "appeals": {
+        "enabled": true,
+        "notifyChannelId": "$channel:moderation-logs"
+      }
+    },
+    "antiraid": {
+      "enabled": true,
+      "observeOnly": false,
+      "alertChannelId": "$channel:moderation-logs",
+      "alertRoleIds": [
+        "$role:moderator"
+      ]
+    },
+    "antinuke": {
+      "enabled": true,
+      "founderRoleId": "$role:founder",
+      "alertChannelId": "$channel:moderation-logs",
+      "alertRoleIds": [
+        "$role:administrator"
+      ]
+    },
+    "antiscam": {
+      "enabled": true,
+      "notifyChannelId": "$channel:moderation-logs",
+      "exemptRoleIds": [
+        "$role:founder",
+        "$role:administrator",
+        "$role:moderator"
+      ]
+    },
+    "automod": {
+      "enabled": true,
+      "exemptRoleIds": [
+        "$role:founder",
+        "$role:administrator",
+        "$role:moderator"
+      ],
+      "exemptChannelIds": [
+        "$channel:staff-chat",
+        "$channel:moderation-logs"
+      ]
+    },
+    "lockdown": {
+      "notifyRoleIds": [
+        "$role:moderator",
+        "$role:administrator"
+      ],
+      "excludedChannelIds": [
+        "$channel:staff-chat",
+        "$channel:moderation-logs"
+      ]
+    },
+    "tickets": {
+      "enabled": true,
+      "transcriptChannelId": "$channel:moderation-logs",
+      "logChannelId": "$channel:moderation-logs",
+      "categories": [
+        {
+          "key": "technical-support",
+          "name": "Teknik destek",
+          "emoji": "🛠️",
+          "description": "Bot, oyun, yazılım veya bilgisayar sorunları.",
+          "staffRoleIds": [
+            "$role:moderator",
+            "$role:developer"
+          ],
+          "questions": [
+            {
+              "id": "topic",
+              "label": "Konu",
+              "style": "short",
+              "required": true,
+              "maxLength": 100
+            },
+            {
+              "id": "details",
+              "label": "Sorunu açıkla",
+              "style": "paragraph",
+              "required": true,
+              "maxLength": 2000
+            }
+          ]
+        },
+        {
+          "key": "member-report",
+          "name": "Üye bildirimi",
+          "emoji": "🚩",
+          "description": "Kural ihlallerini özel olarak bildir.",
+          "staffRoleIds": [
+            "$role:moderator",
+            "$role:administrator"
+          ],
+          "questions": [
+            {
+              "id": "member",
+              "label": "Bildirilen üye",
+              "style": "short",
+              "required": true,
+              "maxLength": 100
+            },
+            {
+              "id": "details",
+              "label": "Ne yaşandı?",
+              "style": "paragraph",
+              "required": true,
+              "maxLength": 2000
+            }
+          ]
+        },
+        {
+          "key": "other",
+          "name": "Diğer",
+          "emoji": "✉️",
+          "description": "Diğer özel talepler.",
+          "staffRoleIds": [
+            "$role:moderator"
+          ],
+          "questions": [
+            {
+              "id": "details",
+              "label": "Nasıl yardımcı olabiliriz?",
+              "style": "paragraph",
+              "required": true,
+              "maxLength": 2000
+            }
+          ]
+        }
+      ]
+    },
+    "leveling": {
+      "enabled": true,
+      "levelUp": {
+        "mode": "current"
+      },
+      "noXpChannelIds": [
+        "$channel:staff-chat",
+        "$channel:moderation-logs"
+      ]
+    },
+    "events": {
+      "announceChannelId": "$channel:announcements"
+    }
+  },
+  "accessPolicy": [
+    {
+      "role": "administrator",
+      "preset": "administrator"
+    },
+    {
+      "role": "moderator",
+      "preset": "moderator"
+    },
+    {
+      "role": "developer",
+      "preset": "developer"
+    }
+  ],
+  "integrations": [],
+  "manualSteps": [
+    {
+      "id": "community-feature",
+      "title": "Discord Community özelliği",
+      "description": "İlk çalıştırmada Community etkinleştirilemiyorsa Sunucu Ayarları → Community bölümünden etkinleştir. Rules için #rules, updates için #announcements seç. İlk çalıştırmada duyuru kanalı metin kanalı olarak oluşturulur; Community açıldıktan sonra şablonu tekrar çalıştırarak duyuru kanalına dönüştür."
+    },
+    {
+      "id": "bot-role",
+      "title": "Bot rolü sıralaması",
+      "description": "Forge Sentinel rolünü yönetmesi gereken rollerin üstüne taşı. Bot yalnızca kendi en yüksek rolünün altındaki rolleri yönetebilir."
+    },
+    {
+      "id": "two-factor",
+      "title": "Yetkili işlemlerinde 2FA",
+      "description": "Sunucu Ayarları → Safety Setup bölümünde moderatör işlemleri için 2FA zorunluluğunu etkinleştir."
+    },
+    {
+      "id": "review-rules",
+      "title": "Kuralları gözden geçir",
+      "description": "Kurallar başlangıç taslağıdır. Sunucunun gerçek kullanımına göre son hâlini ver; Discord Hizmet Koşulları ve Topluluk Kuralları ayrıca geçerlidir."
+    }
+  ]
+}
